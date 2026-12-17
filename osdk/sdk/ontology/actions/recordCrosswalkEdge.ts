@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateProcessingBatch {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchCode: {
-      displayName: 'BatchCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +29,17 @@ export namespace initiateProcessingBatch {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,29 +53,35 @@ export namespace initiateProcessingBatch {
       nullable: false;
       type: 'string';
     };
-    inputVolumeTonnes: {
-      displayName: 'InputVolumeTonnes';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    outputVolumeTonnes: {
-      displayName: 'OutputVolumeTonnes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    processingEnd: {
-      displayName: 'ProcessingEnd';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    processingStart: {
-      displayName: 'ProcessingStart';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace initiateProcessingBatch {
   };
 
   /**
-   * Start a new processing batch from available extraction intake material.
+   * Record a verified crosswalk edge from ISIC-0891.
    */
   export interface Params {
-    readonly batchCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inputVolumeTonnes: ActionParam.PrimitiveType<'double'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly outputVolumeTonnes: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly processingEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly processingStart?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace initiateProcessingBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Start a new processing batch from available extraction intake material.
+     * Record a verified crosswalk edge from ISIC-0891.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateProcessingBatch.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateProcessingBatch.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Start a new processing batch from available extraction intake material.
+ * Record a verified crosswalk edge from ISIC-0891.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} batchCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} inputVolumeTonnes
- * @param {ActionParam.PrimitiveType<"double">} outputVolumeTonnes
- * @param {ActionParam.PrimitiveType<"timestamp">} [processingEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} [processingStart]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateProcessingBatch extends ActionDefinition<initiateProcessingBatch.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateProcessingBatch';
-    description: 'Start a new processing batch from available extraction intake material.';
-    displayName: 'Initiate Processing Batch';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-0891.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ProcessingBatch: {
+      Isic0891CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateProcessingBatch.ParamsDefinition;
-    rid: 'ri.action.initiate-processing-batch';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-processing-batch';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: initiateProcessingBatch.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'initiateProcessingBatch';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'initiate-processing-batch';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateProcessingBatch: initiateProcessingBatch = {
-  apiName: 'initiateProcessingBatch',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'initiate-processing-batch',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

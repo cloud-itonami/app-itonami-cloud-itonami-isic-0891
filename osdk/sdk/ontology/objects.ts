@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ExtractionIntake } from './objects/ExtractionIntake.js';
-export { MaterialConsignment } from './objects/MaterialConsignment.js';
-export { MiningOperation } from './objects/MiningOperation.js';
-export { ProcessingBatch } from './objects/ProcessingBatch.js';
-export { RegulatoryAssessment } from './objects/RegulatoryAssessment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic0891ConceptNode } from './objects/Isic0891ConceptNode.js';
+export { Isic0891CrosswalkEdge } from './objects/Isic0891CrosswalkEdge.js';
+export { Isic0891Receipt } from './objects/Isic0891Receipt.js';
+export { Isic0891SchemeEntry } from './objects/Isic0891SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

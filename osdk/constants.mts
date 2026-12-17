@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0891" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-089-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.chemmineralminingops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0891" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0891" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Chemical & Fertilizer Mineral Mining Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 0891 chemical and fertilizer mineral mining operations covering extraction intake, regulatory assessment, material processing, and consignment shipment." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/chem-mineral-mining-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0891 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0891: cloud-itonami-isic-0810" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0891ToRepositoryAnchor",
+    "fromObject": "Isic0891SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0891ToCanonicalParent",
+    "fromObject": "Isic0891SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0891-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ExtractionIntake": "entityId",
-  "RegulatoryAssessment": "entityId",
-  "MaterialConsignment": "entityId",
-  "ProcessingBatch": "entityId",
-  "MiningOperation": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isic0891SchemeEntry": "schemeEntryId",
+  "Isic0891ConceptNode": "conceptNodeId",
+  "Isic0891CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0891Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-extraction-intake": {
-    "objectType": "ExtractionIntake",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0891SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "submit-regulatory-assessment": {
-    "objectType": "RegulatoryAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic0891ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "initiate-processing-batch": {
-    "objectType": "ProcessingBatch",
-    "primaryKey": "entityId"
-  },
-  "dispatch-material-consignment": {
-    "objectType": "MaterialConsignment",
-    "primaryKey": "entityId"
-  },
-  "record-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "activate-mining-operation": {
-    "objectType": "MiningOperation",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0891CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

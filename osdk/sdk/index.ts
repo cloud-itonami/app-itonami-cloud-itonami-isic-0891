@@ -1,23 +1,16 @@
-export {
-  activateMiningOperation,
-  dispatchMaterialConsignment,
-  initiateProcessingBatch,
-  recordAuditLedgerEntry,
-  registerExtractionIntake,
-  submitRegulatoryAssessment,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ExtractionIntake,
-  MaterialConsignment,
-  MiningOperation,
-  ProcessingBatch,
-  RegulatoryAssessment,
+  RepositoryAnchor,
+  Isic0891ConceptNode,
+  Isic0891CrosswalkEdge,
+  Isic0891Receipt,
+  Isic0891SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
